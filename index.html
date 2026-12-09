@@ -1,25 +1,4 @@
-
-                        <!DOCTYPE html>
-                        <html lang="en">
-                        <head>
-                            <meta charset="UTF-8">
-                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-              <style>
-                body {
-                  background-color: white; /* Ensure the iframe has a white background */
-                }
-
-                0% → translateX(-8%)  (left side)
-25% → translateY(-8px) (slight lift)
-50% → translateX(+10%) (right side)
-75% → translateY(-8px) (slight lift)
-100% → translateX(-8%) (back to left)
-
-
-              </style>
-                        </head>
-                        <body>
-                            <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -134,7 +113,6 @@
     100% { left: 100%; }
   }
 
-  /* Truck container - wide enough to show movement */
   .intro-truck-stage {
     position: absolute;
     top: 50%;
@@ -166,30 +144,17 @@
     height: 100%;
     object-fit: contain;
     filter: drop-shadow(0 30px 60px rgba(0,0,0,0.6));
-    /* Ambient left-to-right movement */
     animation: truckAmbient 7s ease-in-out infinite;
   }
 
-  /* Main ambient movement: slow left-to-right pan */
   @keyframes truckAmbient {
-    0% {
-      transform: translateX(-8%) translateY(0);
-    }
-    25% {
-      transform: translateX(2%) translateY(-8px);
-    }
-    50% {
-      transform: translateX(10%) translateY(0);
-    }
-    75% {
-      transform: translateX(2%) translateY(-8px);
-    }
-    100% {
-      transform: translateX(-8%) translateY(0);
-    }
+    0% { transform: translateX(-8%) translateY(0); }
+    25% { transform: translateX(2%) translateY(-8px); }
+    50% { transform: translateX(10%) translateY(0); }
+    75% { transform: translateX(2%) translateY(-8px); }
+    100% { transform: translateX(-8%) translateY(0); }
   }
 
-  /* Headlights glow that follows truck */
   .intro-truck::before {
     content: '';
     position: absolute;
@@ -219,7 +184,6 @@
     to { opacity: 1; }
   }
 
-  /* Speed lines behind truck */
   .intro-speed-lines {
     position: absolute;
     top: 50%;
@@ -244,7 +208,6 @@
     top: -30px;
     left: 20%;
     width: 200px;
-    animation-delay: 0s;
   }
 
   .intro-speed-lines::after {
@@ -286,7 +249,6 @@
     color: rgba(255,255,255,0.6);
   }
 
-  /* Percentage counter */
   .intro-percentage {
     position: absolute;
     bottom: 15%;
@@ -308,7 +270,6 @@
     margin-left: 4px;
   }
 
-  /* Loading bar */
   .intro-loader {
     position: absolute;
     bottom: 8%;
@@ -473,7 +434,7 @@
 
   .menu-icon { display: none; }
 
-  /* ===== HERO SECTION (FIRST) ===== */
+  /* ===== HERO SECTION ===== */
   .hero {
     min-height: 100vh;
     position: relative;
@@ -629,12 +590,37 @@
   .btn-arrow { transition: transform 0.3s ease; }
   .btn:hover .btn-arrow { transform: translateX(5px); }
 
-  /* ===== STICKY TRUCK SECTION ===== */
+  /* ===== TRUCK SCROLL SECTION (COMPLETELY REDESIGNED) ===== */
   .truck-section {
     position: relative;
-    height: 300vh;
-    background: linear-gradient(180deg, var(--navy) 0%, #050810 100%);
+    height: 150vh;
+    background: linear-gradient(180deg, #0a0e1a 0%, #1a1f35 50%, #0a0e1a 100%);
     overflow: hidden;
+  }
+
+  /* Visible background pattern - not blank anymore */
+  .truck-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(212, 30, 44, 0.2) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(212, 30, 44, 0.15) 0%, transparent 50%),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 100px,
+        rgba(212, 30, 44, 0.05) 100px,
+        rgba(212, 30, 44, 0.05) 101px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 100px,
+        rgba(212, 30, 44, 0.05) 100px,
+        rgba(212, 30, 44, 0.05) 101px
+      );
+    z-index: 1;
   }
 
   .truck-sticky {
@@ -646,13 +632,15 @@
     overflow: hidden;
   }
 
+  /* Animated road */
   .truck-road {
     position: absolute;
-    bottom: 25%;
+    bottom: 20%;
     left: 0;
     right: 0;
-    height: 2px;
-    background: rgba(255,255,255,0.1);
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    z-index: 2;
   }
 
   .truck-road::before {
@@ -665,55 +653,90 @@
     background: repeating-linear-gradient(
       90deg,
       var(--ruby) 0px,
-      var(--ruby) 40px,
-      transparent 40px,
-      transparent 80px
+      var(--ruby) 60px,
+      transparent 60px,
+      transparent 120px
     );
-    animation: roadMove 2s linear infinite;
+    animation: roadMove 1.5s linear infinite;
   }
 
   @keyframes roadMove {
     0% { transform: translateX(0); }
-    100% { transform: translateX(-80px); }
+    100% { transform: translateX(-120px); }
   }
 
+  /* Truck container */
   .truck-moving {
     position: absolute;
-    bottom: 25%;
-    left: -30%;
+    bottom: 20%;
+    left: 0;
     width: 50%;
     max-width: 700px;
-    transition: transform 0.1s linear;
+    z-index: 3;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
     will-change: transform;
-    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
   }
 
   .truck-moving img {
     width: 100%;
     height: auto;
+    display: block;
   }
 
+  /* CSS Fallback truck - shows if image fails */
+  .truck-fallback {
+    display: none;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, var(--ruby) 0%, var(--ruby-dark) 100%);
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(212, 30, 44, 0.4);
+  }
+
+  .truck-fallback::before {
+    content: 'R';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: -5px;
+  }
+
+  .truck-moving img[src=""] + .truck-fallback,
+  .truck-moving img:not([src]) + .truck-fallback {
+    display: block;
+  }
+
+  /* Headlight glow */
   .truck-moving::before {
     content: '';
     position: absolute;
-    bottom: 10%;
-    left: 5%;
-    width: 150px;
-    height: 80px;
-    background: radial-gradient(ellipse, rgba(255, 220, 150, 0.5) 0%, transparent 70%);
-    filter: blur(10px);
+    bottom: 15%;
+    left: 3%;
+    width: 200px;
+    height: 120px;
+    background: radial-gradient(ellipse, rgba(255, 220, 150, 0.6) 0%, transparent 70%);
+    filter: blur(15px);
+    z-index: 4;
   }
 
   .truck-moving::after {
     content: '';
     position: absolute;
-    bottom: 5%;
-    left: 8%;
-    width: 80px;
-    height: 40px;
-    background: radial-gradient(ellipse, rgba(255, 200, 100, 0.8) 0%, transparent 60%);
+    bottom: 8%;
+    left: 5%;
+    width: 120px;
+    height: 60px;
+    background: radial-gradient(ellipse, rgba(255, 200, 100, 0.9) 0%, transparent 60%);
+    z-index: 4;
   }
 
+  /* Center text - MUCH more visible */
   .truck-section-content {
     position: absolute;
     top: 50%;
@@ -721,48 +744,94 @@
     transform: translate(-50%, -50%);
     text-align: center;
     color: white;
-    z-index: 2;
+    z-index: 5;
     pointer-events: none;
+    padding: 0 20px;
+    width: 100%;
+    max-width: 900px;
   }
 
   .truck-section-content h2 {
     font-size: clamp(40px, 7vw, 100px);
     font-weight: 900;
     line-height: 0.95;
-    margin-bottom: 24px;
-    opacity: 0.9;
+    margin-bottom: 30px;
+    text-shadow: 0 4px 40px rgba(0,0,0,0.9), 0 0 80px rgba(212, 30, 44, 0.3);
   }
 
   .truck-section-content h2 span {
     color: var(--ruby);
-    -webkit-text-stroke: 2px var(--ruby);
+    display: block;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 4px 40px rgba(212, 30, 44, 0.5);
   }
 
-  .truck-section-content p {
-    font-size: 16px;
-    letter-spacing: 4px;
+  /* Scroll indicator - prominent */
+  .scroll-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 32px;
+    background: rgba(212, 30, 44, 0.2);
+    border: 2px solid var(--ruby);
+    border-radius: 4px;
+    font-size: 14px;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.6);
+    color: white;
+    font-weight: 700;
+    animation: pulse 2s ease-in-out infinite;
   }
 
+  @keyframes pulse {
+    0%, 100% { 
+      background: rgba(212, 30, 44, 0.2);
+      transform: scale(1);
+    }
+    50% { 
+      background: rgba(212, 30, 44, 0.4);
+      transform: scale(1.05);
+    }
+  }
+
+  .scroll-hint svg {
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  /* Scroll progress indicator */
   .scroll-progress {
     position: absolute;
-    right: 40px;
+    right: 30px;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    z-index: 3;
+    z-index: 6;
+  }
+
+  .scroll-progress span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    writing-mode: vertical-rl;
+    font-weight: 700;
   }
 
   .scroll-progress-bar {
-    width: 2px;
+    width: 4px;
     height: 120px;
-    background: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.2);
     position: relative;
     overflow: hidden;
+    border-radius: 2px;
   }
 
   .scroll-progress-fill {
@@ -773,14 +842,7 @@
     height: 0%;
     background: var(--ruby);
     transition: height 0.1s linear;
-  }
-
-  .scroll-progress span {
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
-    writing-mode: vertical-rl;
+    box-shadow: 0 0 15px var(--ruby);
   }
 
   /* ===== ABOUT SECTION ===== */
@@ -1530,8 +1592,8 @@
 
     .form-row { grid-template-columns: 1fr; }
 
-    .truck-section-content h2 { font-size: 40px; }
-    .truck-moving { width: 70%; }
+    .truck-section-content h2 { font-size: 36px; }
+    .truck-moving { width: 75%; }
 
     .container { padding: 0 20px; }
     .intro-percentage { font-size: 56px; }
@@ -1543,6 +1605,8 @@
     .footer-bottom { flex-direction: column; text-align: center; }
     .contact-info, .contact-form { padding: 40px 24px; }
     .hero h1 { font-size: 48px; }
+    .truck-section-content h2 { font-size: 28px; }
+    .truck-moving { width: 90%; }
   }
 </style>
 </head>
@@ -1554,7 +1618,6 @@
   <div class="intro-road"></div>
   <div class="intro-speed-lines"></div>
 
-  <!-- Truck stage - visible the whole time with ambient movement -->
   <div class="intro-truck-stage">
     <div class="intro-truck">
       <img 
@@ -1599,7 +1662,7 @@
     </div>
   </nav>
 
-  <!-- ===== HERO SECTION (FIRST - START HERE) ===== -->
+  <!-- ===== HERO SECTION ===== -->
   <section class="hero" id="hero">
     <div class="hero-bg"></div>
     <div class="hero-grid"></div>
@@ -1626,7 +1689,7 @@
     </div>
   </section>
 
-  <!-- ===== STICKY TRUCK SCROLL SECTION ===== -->
+  <!-- ===== TRUCK SCROLL SECTION (FIXED - NO BLANK SPACE) ===== -->
   <section class="truck-section" id="truckSection">
     <div class="truck-sticky">
       <div class="truck-road"></div>
@@ -1635,12 +1698,17 @@
         <img 
           src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1400&q=90" 
           alt="Ruby Logistics Truck Moving"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
         />
+        <div class="truck-fallback"></div>
       </div>
 
       <div class="truck-section-content">
         <h2>We Deliver More<br>Than Cargo —<br><span>We Deliver Peace<br>of Mind.</span></h2>
-        <p>Scroll to move the truck</p>
+        <div class="scroll-hint">
+          <span>Scroll to move the truck</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
       </div>
 
       <div class="scroll-progress">
@@ -2006,23 +2074,20 @@
 </div>
 
 <script>
-  // ===== INTRO ANIMATION WITH PERCENTAGE COUNTER =====
+  // ===== INTRO ANIMATION =====
   const intro = document.getElementById('intro');
   const introPercentage = document.getElementById('introPercentage');
   const mainContent = document.getElementById('mainContent');
   const body = document.body;
 
-  // Percentage counter animation (0% to 100% over 5 seconds)
   let currentPercent = 0;
-  const totalDuration = 5000; // 5 seconds
-  const startTime = Date.now() + 1800; // Start after 1.8s delay (after truck fades in)
+  const totalDuration = 5000;
+  const startTime = Date.now() + 1800;
   const targetPercent = 100;
 
   function updatePercentage() {
     const elapsed = Date.now() - startTime;
     const progress = Math.min(elapsed / totalDuration, 1);
-    
-    // Ease-out curve for natural feel
     const eased = 1 - Math.pow(1 - progress, 3);
     currentPercent = Math.floor(eased * targetPercent);
     
@@ -2031,13 +2096,10 @@
     if (progress < 1) {
       requestAnimationFrame(updatePercentage);
     } else {
-      // Loading complete - transition to main page
       setTimeout(() => {
         intro.classList.add('hidden');
         mainContent.classList.add('visible');
         body.classList.remove('loading');
-        
-        // Scroll to top to show Hero section first (with Get a Free Quote & Explore Services)
         window.scrollTo(0, 0);
         
         setTimeout(() => {
@@ -2047,7 +2109,6 @@
     }
   }
 
-  // Start the counter after 1.8 seconds
   setTimeout(() => {
     requestAnimationFrame(updatePercentage);
   }, 1800);
@@ -2062,13 +2123,13 @@
     }
   });
 
-  // ===== STICKY TRUCK SCROLL MOVEMENT =====
+  // ===== TRUCK SCROLL MOVEMENT (FIXED) =====
   const truckSection = document.getElementById('truckSection');
   const truckMoving = document.getElementById('truckMoving');
   const scrollProgressFill = document.getElementById('scrollProgressFill');
 
   function updateTruckPosition() {
-    if (!truckSection) return;
+    if (!truckSection || !truckMoving) return;
     
     const rect = truckSection.getBoundingClientRect();
     const sectionHeight = truckSection.offsetHeight;
@@ -2078,11 +2139,11 @@
     const scrollable = sectionHeight - windowHeight;
     const progress = Math.max(0, Math.min(1, scrolled / scrollable));
     
-    const startX = -30;
-    const endX = 110;
+    const startX = -5;
+    const endX = 105;
     const currentX = startX + (endX - startX) * progress;
     
-    truckMoving.style.transform = `translateX(${currentX}%)`;
+    truckMoving.style.transform = `translateX(${currentX}vw)`;
     
     if (scrollProgressFill) {
       scrollProgressFill.style.height = `${progress * 100}%`;
@@ -2092,7 +2153,7 @@
   window.addEventListener('scroll', updateTruckPosition, { passive: true });
   window.addEventListener('resize', updateTruckPosition);
 
-  // ===== SCROLL REVEAL ANIMATIONS =====
+  // ===== SCROLL REVEAL =====
   const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
   
   const revealObserver = new IntersectionObserver((entries) => {
@@ -2105,7 +2166,7 @@
 
   revealElements.forEach(el => revealObserver.observe(el));
 
-  // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+  // ===== SMOOTH SCROLL =====
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       e.preventDefault();
@@ -2116,17 +2177,8 @@
     });
   });
 
-  // Initial truck position
   updateTruckPosition();
 </script>
 
 </body>
 </html>
-
-
-              <script>
-                              
-              </script>
-                        </body>
-                        </html>
-                    
