@@ -590,7 +590,7 @@
   .btn-arrow { transition: transform 0.3s ease; }
   .btn:hover .btn-arrow { transform: translateX(5px); }
 
-  /* ===== TRUCK SCROLL SECTION — MOBILE FIXED ===== */
+  /* ===== TRUCK SCROLL SECTION ===== */
   .truck-section {
     position: relative;
     height: 200vh;
@@ -663,7 +663,6 @@
     100% { transform: translateX(-120px); }
   }
 
-  /* Truck container */
   .truck-moving {
     position: absolute;
     bottom: 20%;
@@ -1599,13 +1598,17 @@
     .contact-info, .contact-form { padding: 40px 24px; }
     .hero h1 { font-size: 48px; }
 
-    /* ===== MOBILE TRUCK SECTION — BIGGER EVERYTHING ===== */
+    /* ===== MOBILE TRUCK SECTION — COMPACT, NO BLANK SPACE ===== */
     .truck-section {
-      height: 180vh;
+      height: 140vh;
+    }
+
+    .truck-sticky {
+      height: 100vh;
     }
 
     .truck-section-content {
-      top: 30%;
+      top: 25%;
       padding: 0 16px;
       width: 100%;
     }
@@ -1613,7 +1616,7 @@
     .truck-section-content h2 {
       font-size: clamp(32px, 9vw, 52px);
       line-height: 1;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       letter-spacing: -1px;
     }
 
@@ -1621,18 +1624,11 @@
       font-size: clamp(32px, 9vw, 52px);
     }
 
-    .truck-moving {
-      width: 100%;
-      max-width: 100%;
-      bottom: 8%;
-      left: 0;
-    }
-
     .scroll-hint {
       font-size: 10px;
-      padding: 10px 18px;
+      padding: 8px 16px;
       letter-spacing: 2px;
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
     .scroll-hint svg {
@@ -1640,22 +1636,30 @@
       height: 14px;
     }
 
+    .truck-moving {
+      width: 100%;
+      max-width: 100%;
+      bottom: 15%;
+      left: 0;
+    }
+
+    .truck-road {
+      bottom: 10%;
+    }
+
     .scroll-progress {
       right: 12px;
+      top: 60%;
     }
 
     .scroll-progress-bar {
-      height: 60px;
+      height: 50px;
       width: 3px;
     }
 
     .scroll-progress span {
       font-size: 8px;
       letter-spacing: 2px;
-    }
-
-    .truck-road {
-      bottom: 12%;
     }
   }
 </style>
@@ -1739,7 +1743,7 @@
     </div>
   </section>
 
-  <!-- ===== TRUCK SCROLL SECTION — MOBILE FIXED ===== -->
+  <!-- ===== TRUCK SCROLL SECTION ===== -->
   <section class="truck-section" id="truckSection">
     <div class="truck-sticky">
       <div class="truck-road"></div>
@@ -2189,7 +2193,6 @@
     const scrollable = sectionHeight - windowHeight;
     const progress = Math.max(0, Math.min(1, scrolled / scrollable));
     
-    // Mobile-optimized: truck stays visible and moves across screen
     const isMobile = window.innerWidth <= 640;
     const startX = isMobile ? -5 : -5;
     const endX = isMobile ? 5 : 105;
@@ -2234,3 +2237,4 @@
 
 </body>
 </html>
+
